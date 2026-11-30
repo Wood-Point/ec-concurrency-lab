@@ -1,6 +1,7 @@
 # EC Concurrency Lab
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/Wood-Point/ec-concurrency-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Wood-Point/ec-concurrency-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![React](https://img.shields.io/badge/react-18-61dafb)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
