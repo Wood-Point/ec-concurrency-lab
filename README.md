@@ -1,5 +1,7 @@
 # EC Concurrency Lab
 
+**中文** · [English](README.en.md)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![CI](https://github.com/Wood-Point/ec-concurrency-lab/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Wood-Point/ec-concurrency-lab/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -33,6 +35,20 @@
 | Realtime dashboard | Single race result |
 |---|---|
 | ![Realtime dashboard](docs/screenshots/dashboard.png) | ![Race result](docs/screenshots/race-result.png) |
+
+## 结果速览
+
+20 个机器人、5 件库存、每种策略运行一次：
+
+| 策略 | 成功 | 失败 | 最终库存 | 超卖 | 一致性 |
+|---|---:|---:|---:|---|---|
+| 原子扣减 | 5 | 15 | 0 | 否 | ✅ |
+| 乐观锁 | 5 | 15 | 0 | 否 | ✅ |
+| 悲观锁 | 5 | 15 | 0 | 否 | ✅ |
+| 请求队列 | 5 | 15 | 0 | 否 | ✅ |
+| 无锁（演示） | **20** | 0 | 4 | **是** | ❌ |
+
+无锁那行就是重点：5 件库存产生了 20 笔成功订单。数据库的 `stock >= 0` 约束只能保证库存不为负，无法阻止"卖出量 > 初始库存"，所以页面把 `oversold` 与 `consistency_ok` 分开呈现。
 
 ---
 
