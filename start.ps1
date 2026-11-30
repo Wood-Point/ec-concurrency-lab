@@ -159,6 +159,15 @@ if (-not $needsBuild -and -not $SkipBuild) {
 }
 if ($needsBuild -and -not $SkipBuild) {
     Write-Step "构建前端生产包"
+    # esbuild 会把较大的转换结果写到系统临时目录；Windows Defender 的实时扫描
+    # 可能在构建结束时仍持有该文件，导致 esbuild 删除失败并报 "Access is denied"。
+    # 构建期间改用项目内的临时目录，构建完成后恢复。
+    $buildTmp = Join-Path $root '.tmp\build'
+    New-Item -ItemType Directory -Force -Path $buildTmp | Out-Null
+    $previousTmp = $env:TMP
+    $previousTemp = $env:TEMP
+    $env:TMP = $buildTmp
+    $env:TEMP = $buildTmp
     Push-Location $frontend
     try {
         & npm run build
@@ -167,6 +176,8 @@ if ($needsBuild -and -not $SkipBuild) {
         }
     } finally {
         Pop-Location
+        $env:TMP = $previousTmp
+        $env:TEMP = $previousTemp
     }
 } elseif (-not (Test-Path $distIndex)) {
     throw "未找到 frontend/dist。请先运行 'cd frontend; npm run build'，或去掉 -SkipBuild。"

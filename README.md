@@ -586,6 +586,24 @@ npm run build
 .\.venv\Scripts\python.exe backend\init_db.py --reset
 ```
 
+**8. Windows 构建报 `Access is denied`（esbuild 临时文件）**
+
+`npm run build` 在处理较大的 chunk 时会写临时文件；Windows Defender 等杀毒软件在构建结束瞬间可能仍持有该文件，导致 esbuild 删除失败：
+
+```text
+[vite:esbuild-transpile] remove C:\Users\...\Temp\esbuild-...: Access is denied.
+```
+
+`start.ps1` / `start.sh` 已把构建期间的临时目录指向项目内的 `.tmp/build`，通常可以避免。若仍失败：
+
+```powershell
+# 方式一：手动指定临时目录后构建
+$env:TMP = "$PWD\.tmp\build"; $env:TEMP = $env:TMP
+cd frontend; npm run build
+```
+
+或把项目目录加入杀毒软件的排除列表。失败构建会清空 `frontend/dist`，重新构建即可恢复。
+
 ---
 
 ## 15. 项目边界与限制
