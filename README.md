@@ -20,6 +20,22 @@
 
 ---
 
+## Screenshots
+
+**Storefront** — a fictional Japanese marketplace, entirely local.
+
+![Storefront home](docs/screenshots/home.png)
+
+**Five locking strategies compete for the same 5 units (20 bots each)** — atomic, optimistic, pessimistic and queue stay consistent; the unlocked demo sells 20 units it never had:
+
+![Five-strategy comparison](docs/race.gif)
+
+| Realtime dashboard | Single race result |
+|---|---|
+| ![Realtime dashboard](docs/screenshots/dashboard.png) | ![Race result](docs/screenshots/race-result.png) |
+
+---
+
 ## 1. 功能一览
 
 | 模块 | 实现 |
