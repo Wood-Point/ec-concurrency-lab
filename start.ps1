@@ -118,8 +118,14 @@ if (Get-Command Get-NetTCPConnection -ErrorAction SilentlyContinue) {
 
 $python = Find-Python
 Write-Step "检查后端依赖"
-& $python -c "import fastapi, sqlalchemy, aiosqlite, uvicorn, pydantic" 2>$null
-if ($LASTEXITCODE -ne 0) {
+# 探测依赖时临时关闭 Stop：Windows PowerShell 5.1 会把被重定向的 stderr 当成
+# 终止错误，导致首次运行（依赖尚未安装）在进入安装分支之前就退出。
+$previousEap = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+& $python -c "import fastapi, sqlalchemy, aiosqlite, uvicorn, pydantic" 2>&1 | Out-Null
+$depsReady = ($LASTEXITCODE -eq 0)
+$ErrorActionPreference = $previousEap
+if (-not $depsReady) {
     Write-Host "未检测到完整依赖，正在安装 backend/requirements.txt …" -ForegroundColor Yellow
     & $python -m pip install --upgrade pip
     & $python -m pip install -r (Join-Path $root 'backend\requirements.txt')
